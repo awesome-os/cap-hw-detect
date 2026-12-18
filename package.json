@@ -1,0 +1,15 @@
+{
+  "name": "@awesome-os/cap-hw-detect",
+  "version": "0.0.0-tcff1da81.2f2579f5.13d40b80.0",
+  "type": "module",
+  "description": "Awesome-OS Hardware Detection, Microarchitecture Tiering, and Power Policy Capability (adapting chwd, intel-lpmd, and ananicy-rules into capability profiles)",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/hw-detect.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "Apache-2.0"
+}

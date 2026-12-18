@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-hw-detect",
+  "name": "Awesome-OS Hardware Detection Capability",
+  "version": "0.0.0-tcff1da81.2f2579f5.13d40b80.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Zero-dependency hardware inventory probing, PCI GPU/VM/SBC capability profile matching, CPU microarchitecture tier detection, and adaptive power/scheduler policy selection for Awesome-OS.",
+  "kinds": [
+    "driver",
+    "service"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO",
+    "OUTPUTS"
+  ],
+  "provides": [
+    "hw.probe",
+    "hw.matchProfiles",
+    "hw.powerPolicy",
+    "hw.recommendedCapabilities"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "cff1da81",
+    "signature": "2f2579f5",
+    "impl": "13d40b80"
+  }
+}

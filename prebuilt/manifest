@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-hw-detect (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-tcff1da81.2f2579f5.13d40b80.0
+abi=cff1da81
+signature=2f2579f5
+impl=13d40b80
+version=0.0.0-tcff1da81.2f2579f5.13d40b80.0
+release=https://github.com/awesome-os/cap-hw-detect/releases/download/v0.0.0-tcff1da81.2f2579f5.13d40b80.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=e8edd0fa340e3c47709c0f35169b5a3a6e7284f801cf68700f81936a5fe5a5f1
+linux_x86_64=e8edd0fa340e3c47709c0f35169b5a3a6e7284f801cf68700f81936a5fe5a5f1
+linux_aarch64=e8edd0fa340e3c47709c0f35169b5a3a6e7284f801cf68700f81936a5fe5a5f1
+darwin_arm64=e8edd0fa340e3c47709c0f35169b5a3a6e7284f801cf68700f81936a5fe5a5f1

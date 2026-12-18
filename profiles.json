@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "adaptedFrom": [
+    "chwd",
+    "intel-lpmd",
+    "ananicy-rules"
+  ],
+  "hardwareProfiles": [
+    {
+      "id": "nvidia-open-cuda",
+      "name": "NVIDIA Open Kernel Module & CUDA Compute",
+      "priority": 100,
+      "match": {
+        "pciVendors": [
+          "10de"
+        ],
+        "pciClasses": [
+          "0300",
+          "0302"
+        ]
+      },
+      "capabilities": [
+        "cap.gpu.nvidia-open",
+        "cap.compute.cuda",
+        "cap.gfx.vulkan-nvidia"
+      ],
+      "kernelModules": [
+        "nvidia",
+        "nvidia_modeset",
+        "nvidia_uvm",
+        "nvidia_drm"
+      ],
+      "kernelParams": [
+        "nvidia_drm.modeset=1",
+        "nvidia_drm.fbdev=1"
+      ],
+      "powerPolicyHint": "performance-workstation"
+    },
+    {
+      "id": "amd-amdgpu-rocm-vulkan",
+      "name": "AMD AMDGPU with ROCm & RADV Vulkan",
+      "priority": 95,
+      "match": {
+        "pciVendors": [
+          "1002"
+        ],
+        "pciClasses": [
+          "0300",
+          "0380"
+        ]
+      },
+      "capabilities": [
+        "cap.gpu.amdgpu",
+        "cap.compute.rocm",
+        "cap.gfx.vulkan-radv"
+      ],
+      "kernelModules": [
+        "amdgpu"
+      ],
+      "kernelParams": [
+        "amdgpu.ppfeaturemask=0xffffffff"
+      ],
+      "powerPolicyHint": "performance-workstation"
+    },
+    {
+      "id": "intel-xe-lpmd",
+      "name": "Intel Xe Graphics & Low-Power Mode Daemon",
+      "priority": 90,
+      "match": {
+        "pciVendors": [
+          "8086"
+        ],
+        "pciClasses": [
+          "0300",
+          "0380"
+        ]
+      },
+      "capabilities": [
+        "cap.gpu.intel-xe",
+        "cap.power.intel-lpmd",
+        "cap.gfx.vulkan-anv"
+      ],
+      "kernelModules": [
+        "xe"
+      ],
+      "kernelParams": [
+        "i915.force_probe=!*",
+        "xe.force_probe=*"
+      ],
+      "powerPolicyHint": "intel-lpmd"
+    },
+    {
+      "id": "virtio-cloud-vm",
+      "name": "VirtIO GPU & Cloud Virtual Machine Guest",
+      "priority": 85,
+      "match": {
+        "pciVendors": [
+          "1af4"
+        ],
+        "pciClasses": [
+          "0300",
+          "0380",
+          "00ff"
+        ],
+        "virtualized": true
+      },
+      "capabilities": [
+        "cap.vm.virtio-gpu",
+        "cap.vm.cloud-guest"
+      ],
+      "kernelModules": [
+        "virtio_gpu",
+        "virtio_pci",
+        "virtio_net",
+        "virtio_blk"
+      ],
+      "kernelParams": [
+        "console=ttyS0,115200n8"
+      ],
+      "powerPolicyHint": "cloud-vm-balanced"
+    },
+    {
+      "id": "embedded-sbc",
+      "name": "Embedded ARM64 / RISC-V Single-Board Computer",
+      "priority": 80,
+      "match": {
+        "arches": [
+          "aarch64",
+          "riscv64"
+        ],
+        "embedded": true
+      },
+      "capabilities": [
+        "cap.embedded.sbc",
+        "cap.gfx.mesa-kmsro"
+      ],
+      "kernelModules": [
+        "drm_kms_helper"
+      ],
+      "kernelParams": [
+        "cma=256M"
+      ],
+      "powerPolicyHint": "embedded-powersave"
+    }
+  ],
+  "cpuTiers": [
+    {
+      "tier": "znver4",
+      "arch": "x86_64",
+      "optimizationTier": "performance",
+      "optFlags": "-O3 -march=znver4",
+      "vendorHint": "AuthenticAMD",
+      "requiredFlags": [
+        "avx2",
+        "avx512f",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512vl",
+        "avx512_vnni",
+        "avx512_bf16"
+      ],
+      "capabilityTag": "cap.cpu.znver4"
+    },
+    {
+      "tier": "x86_64_v4",
+      "arch": "x86_64",
+      "optimizationTier": "performance",
+      "optFlags": "-O3 -march=x86-64-v4",
+      "requiredFlags": [
+        "avx2",
+        "avx512f",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512vl"
+      ],
+      "capabilityTag": "cap.cpu.x86_64_v4"
+    },
+    {
+      "tier": "x86_64_v3",
+      "arch": "x86_64",
+      "optimizationTier": "performance",
+      "optFlags": "-O3 -march=x86-64-v3",
+      "requiredFlags": [
+        "avx",
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "fma",
+        "f16c",
+        "movbe",
+        "xsave"
+      ],
+      "capabilityTag": "cap.cpu.x86_64_v3"
+    },
+    {
+      "tier": "x86_64",
+      "arch": "x86_64",
+      "optimizationTier": "legacy",
+      "optFlags": "-O2 -march=x86-64",
+      "requiredFlags": [
+        "sse2"
+      ],
+      "capabilityTag": "cap.cpu.x86_64"
+    },
+    {
+      "tier": "aarch64",
+      "arch": "aarch64",
+      "optimizationTier": "embedded",
+      "optFlags": "-O3 -target aarch64-linux-gnu",
+      "requiredFlags": [
+        "asimd"
+      ],
+      "capabilityTag": "cap.cpu.aarch64"
+    },
+    {
+      "tier": "riscv64",
+      "arch": "riscv64",
+      "optimizationTier": "embedded",
+      "optFlags": "-O3 -target riscv64-linux-gnu",
+      "requiredFlags": [
+        "rv64gc"
+      ],
+      "capabilityTag": "cap.cpu.riscv64"
+    }
+  ],
+  "powerPolicies": {
+    "intel-lpmd": {
+      "id": "intel-lpmd",
+      "governor": "powersave",
+      "epp": "balance_power",
+      "lpmdEnabled": true,
+      "hfiEnabled": true,
+      "schedulerProfile": "interactive-hybrid",
+      "ananicyRules": [
+        { "class": "compositor", "nice": -10, "ioclass": "realtime" },
+        { "class": "audio-rt", "nice": -15, "ioclass": "realtime" },
+        { "class": "compiler-bg", "nice": 10, "ioclass": "idle" }
+      ]
+    },
+    "performance-workstation": {
+      "id": "performance-workstation",
+      "governor": "performance",
+      "epp": "performance",
+      "lpmdEnabled": false,
+      "hfiEnabled": false,
+      "schedulerProfile": "low-latency-compute",
+      "ananicyRules": [
+        { "class": "compositor", "nice": -10, "ioclass": "realtime" },
+        { "class": "audio-rt", "nice": -15, "ioclass": "realtime" },
+        { "class": "compute-gpu", "nice": -5, "ioclass": "best-effort" },
+        { "class": "compiler-bg", "nice": 5, "ioclass": "best-effort" }
+      ]
+    },
+    "cloud-vm-balanced": {
+      "id": "cloud-vm-balanced",
+      "governor": "schedutil",
+      "epp": "balance_performance",
+      "lpmdEnabled": false,
+      "hfiEnabled": false,
+      "schedulerProfile": "paravirt-throughput",
+      "ananicyRules": [
+        { "class": "compositor", "nice": -5, "ioclass": "best-effort" },
+        { "class": "service-io", "nice": -2, "ioclass": "best-effort" }
+      ]
+    },
+    "embedded-powersave": {
+      "id": "embedded-powersave",
+      "governor": "schedutil",
+      "epp": "power",
+      "lpmdEnabled": false,
+      "hfiEnabled": false,
+      "schedulerProfile": "embedded-thermal-safe",
+      "ananicyRules": [
+        { "class": "compositor", "nice": -8, "ioclass": "realtime" },
+        { "class": "sensor-io", "nice": -5, "ioclass": "best-effort" },
+        { "class": "background-sync", "nice": 12, "ioclass": "idle" }
+      ]
+    },
+    "balanced-desktop": {
+      "id": "balanced-desktop",
+      "governor": "schedutil",
+      "epp": "balance_performance",
+      "lpmdEnabled": false,
+      "hfiEnabled": false,
+      "schedulerProfile": "interactive-desktop",
+      "ananicyRules": [
+        { "class": "compositor", "nice": -10, "ioclass": "realtime" },
+        { "class": "audio-rt", "nice": -15, "ioclass": "realtime" },
+        { "class": "compiler-bg", "nice": 10, "ioclass": "idle" }
+      ]
+    }
+  }
+}
